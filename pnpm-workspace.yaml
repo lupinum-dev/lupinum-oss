@@ -36,7 +36,7 @@ overrides:
   "@intlify/core": 11.4.19 # GHSA-7356-3q55-jvxm
   "@intlify/core-base": 11.4.19
   "@intlify/shared": 11.4.19
-  vue-i18n: 11.4.19
+  vue-i18n: 11.4.22
 
 auditConfig:
   ignoreGhsas:
