@@ -4,9 +4,14 @@
   "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "minimumReleaseAge": "1 day",
   "internalChecksFilter": "strict",
-  "rangeStrategy": "update-lockfile",
+  "rangeStrategy": "replace",
   "schedule": ["before 6am on Monday"],
-  "lockFileMaintenance": { "enabled": true, "schedule": ["before 6am on Monday"] },
+  "lockFileMaintenance": {
+    "description": "No waiting time here: a refresh has no release date, so Renovate would hold it forever. pnpm still refuses versions younger than one day",
+    "enabled": true,
+    "minimumReleaseAge": null,
+    "schedule": ["before 6am on Monday"]
+  },
   "packageRules": [
     {
       "description": "One weekly pull request for tools, pnpm overrides and the docs site; users install none of them",

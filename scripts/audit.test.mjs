@@ -380,6 +380,8 @@ test('each new remote auto check detects its failing or warning case', async () 
 test('Renovate waits a day through the shared preset or its own setting', () => {
   const preset = JSON.parse(readFileSync(new URL('../renovate/library.json', import.meta.url), 'utf8'))
   assert.equal(preset.minimumReleaseAge, '1 day')
+  // A lockfile refresh has no release date; with a waiting time Renovate never opens it.
+  assert.equal(preset.lockFileMaintenance.minimumReleaseAge, null)
   const starter = readFileSync(new URL('../starters/_shared/common/.github/renovate.json', import.meta.url), 'utf8')
   for (const [config, status] of [
     [starter, 'pass'],
