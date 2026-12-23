@@ -9,7 +9,7 @@
   "repository": { "type": "git", "url": "git+https://github.com/{{REPOSITORY}}.git" },
   "bugs": { "url": "https://github.com/{{REPOSITORY}}/issues" },
   "packageManager": "pnpm@11.28.5",
-  "engines": { "node": "^22.14.0 || ^24.0.0 || ^26.0.0" },
+  "engines": { "node": "v26.15.1" },
   "exports": {
     ".": { "types": "./dist/types.d.mts", "import": "./dist/module.mjs" },
     "./agent-docs": "./dist/agent/AGENTS.md"
@@ -45,13 +45,13 @@
     "@nuxt/schema": "^4.5.2",
     "@nuxt/test-utils": "^4.1.0",
     "@types/node": "26.6.4",
-    "eslint": "^10.9.0",
+    "eslint": "10.17.0",
     "nuxt": "^4.5.2",
     "pkg-pr-new": "0.0.90",
     "publint": "0.3.25",
-    "typescript": "~5.9.3",
-    "vitest": "^4.1.11",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12",
     "vue": "^3.5.42",
-    "vue-tsc": "^3.3.11"
+    "vue-tsc": "3.4.4"
   }
 }
