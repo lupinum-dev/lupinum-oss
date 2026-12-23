@@ -18,7 +18,7 @@ overrides:
   ws: 8.23.4
   '@intlify/core': 11.4.19
   '@intlify/core-base': 11.4.19
-  '@intlify/shared': 11.4.19
+  '@intlify/shared': 11.4.22
   vue-i18n: 11.4.19
 
 importers:
@@ -854,8 +854,8 @@ packages:
     resolution: {integrity: sha512-y6VkdYYSSNpMRf/dWoJQWhEPE349g2KQ02ImDJaplsXnrf+dVGjl6Kqqhv4TYtr7ZCfaLCwdmutcz6ZTMaDBXA==}
     engines: {node: '>= 22'}
 
-  '@intlify/shared@11.4.19':
-    resolution: {integrity: sha512-JCor7CqIfZJHyAM+OzUUNRvc+D6v5RJBXHu/FRNiwFOopqftBsvRtTM5tOiptPIT3S6Ryt9DOupdM+tNGwoUcw==}
+  '@intlify/shared@11.4.22':
+    resolution: {integrity: sha512-RHAe7pwIYDt+AkQs9xQBdMLrux7+O4R8p3FKC47ewpEGhKqNzzJ2vkQ4gApAF/LMzj80nRUwIwQDn0uF/sgnqQ==}
     engines: {node: '>= 22'}
 
   '@intlify/unplugin-vue-i18n@11.2.8':
@@ -6785,7 +6785,7 @@ snapshots:
   '@intlify/bundle-utils@11.2.8(vue-i18n@11.4.19(vue@3.5.43(typescript@5.9.3)))':
     dependencies:
       '@intlify/message-compiler': 11.4.18
-      '@intlify/shared': 11.4.19
+      '@intlify/shared': 11.4.22
       acorn: 8.18.0
       esbuild: 0.25.12
       jsonc-eslint-parser: 2.4.2
@@ -6798,17 +6798,17 @@ snapshots:
     dependencies:
       '@intlify/devtools-types': 11.4.19
       '@intlify/message-compiler': 11.4.19
-      '@intlify/shared': 11.4.19
+      '@intlify/shared': 11.4.22
 
   '@intlify/core@11.4.19':
     dependencies:
       '@intlify/core-base': 11.4.19
-      '@intlify/shared': 11.4.19
+      '@intlify/shared': 11.4.22
 
   '@intlify/devtools-types@11.4.19':
     dependencies:
       '@intlify/core-base': 11.4.19
-      '@intlify/shared': 11.4.19
+      '@intlify/shared': 11.4.22
 
   '@intlify/h3@0.7.4':
     dependencies:
@@ -6817,20 +6817,20 @@ snapshots:
 
   '@intlify/message-compiler@11.4.18':
     dependencies:
-      '@intlify/shared': 11.4.19
+      '@intlify/shared': 11.4.22
       source-map-js: 1.2.2
 
   '@intlify/message-compiler@11.4.19':
     dependencies:
-      '@intlify/shared': 11.4.19
+      '@intlify/shared': 11.4.22
       source-map-js: 1.2.2
 
-  '@intlify/shared@11.4.19': {}
+  '@intlify/shared@11.4.22': {}
 
   '@intlify/unplugin-vue-i18n@11.2.8(rollup@4.62.4)(supports-color@10.2.2)(typescript@5.9.3)(vite@8.3.8(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.50.0)(yaml@2.9.1))(vue-i18n@11.4.19(vue@3.5.43(typescript@5.9.3)))(vue@3.5.43(typescript@5.9.3))':
     dependencies:
       '@intlify/bundle-utils': 11.2.8(vue-i18n@11.4.19(vue@3.5.43(typescript@5.9.3)))
-      '@intlify/shared': 11.4.19
+      '@intlify/shared': 11.4.22
       '@intlify/vue-i18n-extensions': 9.1.0(@intlify/shared@11.4.19)(vue-i18n@11.4.19(vue@3.5.43(typescript@5.9.3)))(vue@3.5.43(typescript@5.9.3))
       '@rollup/pluginutils': 5.4.0(rollup@4.62.4)
       '@typescript-eslint/scope-manager': 8.67.0
@@ -6858,7 +6858,7 @@ snapshots:
       '@babel/parser': 7.29.8
       '@vue/compiler-dom': 3.5.43
     optionalDependencies:
-      '@intlify/shared': 11.4.19
+      '@intlify/shared': 11.4.22
       vue: 3.5.43(typescript@5.9.3)
       vue-i18n: 11.4.19(vue@3.5.43(typescript@5.9.3))
 
@@ -8038,7 +8038,7 @@ snapshots:
       '@intlify/core': 11.4.19
       '@intlify/h3': 0.7.4
       '@intlify/message-compiler': 11.4.18
-      '@intlify/shared': 11.4.19
+      '@intlify/shared': 11.4.22
       '@intlify/unplugin-vue-i18n': 11.2.8(rollup@4.62.4)(supports-color@10.2.2)(typescript@5.9.3)(vite@8.3.8(@types/node@26.2.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.50.0)(yaml@2.9.1))(vue-i18n@11.4.19(vue@3.5.43(typescript@5.9.3)))(vue@3.5.43(typescript@5.9.3))
       '@intlify/utils': 0.14.1
       '@miyaneee/rollup-plugin-json5': 1.2.0(rollup@4.62.4)
@@ -13109,7 +13109,7 @@ snapshots:
     dependencies:
       '@intlify/core-base': 11.4.19
       '@intlify/devtools-types': 11.4.19
-      '@intlify/shared': 11.4.19
+      '@intlify/shared': 11.4.22
       '@vue/devtools-api': 6.6.4
       vue: 3.5.43(typescript@5.9.3)
 
