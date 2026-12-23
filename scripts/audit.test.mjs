@@ -385,6 +385,7 @@ test('Renovate waits a day through the shared preset or its own setting', () => 
     [starter, 'pass'],
     ['{ "minimumReleaseAge": "1 day" }', 'pass'],
     ['{ "extends": ["config:recommended"] }', 'warn'],
+    ['{ "extends": ["config:recommended"], "description": "was github>lupinum-dev/lupinum-oss//renovate/library" }', 'warn'],
   ]) {
     assert.equal(audit({ '.github/renovate.json': config })['FILE-07'].status, status, config)
   }

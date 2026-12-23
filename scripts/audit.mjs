@@ -337,7 +337,7 @@ export function auditFiles(src, { publishes = publicPackages(src).length > 0 } =
   const renovate = renovateFile ? src.read(renovateFile) ?? '' : ''
   if (!renovateFile) add('renovate', 'fail', 'no Renovate config')
   // The shared preset sets the release-age delay for every repository that extends it.
-  else if (!/minimumReleaseAge|github>lupinum-dev\/lupinum-oss\/\/renovate\/library/.test(renovate)) add('renovate', 'fail', `${renovateFile} neither extends the shared preset nor sets minimumReleaseAge`)
+  else if (!/minimumReleaseAge|extends\W+\[[^\]]*['"]github>lupinum-dev\/lupinum-oss\/\/renovate\/library['"]/.test(renovate)) add('renovate', 'fail', `${renovateFile} neither extends the shared preset nor sets minimumReleaseAge`)
   else if (src.files.includes('.github/dependabot.yml')) add('renovate', 'warn', 'dependabot.yml also opens update PRs; keep Renovate only')
   else add('renovate', 'pass', renovateFile)
 
