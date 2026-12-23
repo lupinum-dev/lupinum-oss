@@ -1,0 +1,34 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate settings of the Lupinum OSS repositories (docs: https://oss.lupinum.com/docs/dependencies#updates)",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "minimumReleaseAge": "1 day",
+  "internalChecksFilter": "strict",
+  "rangeStrategy": "update-lockfile",
+  "schedule": ["before 6am on Monday"],
+  "lockFileMaintenance": { "enabled": true, "schedule": ["before 6am on Monday"] },
+  "packageRules": [
+    {
+      "description": "One weekly pull request for tools, pnpm overrides and the docs site; users install none of them",
+      "matchDepTypes": ["devDependencies", "pnpm-workspace.overrides"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "development dependencies (non-major)"
+    },
+    {
+      "matchFileNames": ["docs/**", "playground/**"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "development dependencies (non-major)"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pinDigest"],
+      "groupName": "GitHub Actions (non-major)"
+    },
+    { "groupName": "Nuxt ecosystem", "matchPackageNames": ["nuxt", "@nuxt/**", "vue", "vue-router"] },
+    {
+      "description": "These betas come from the retired ginko-content repository, but semver ranks them above the current 0.x line",
+      "matchPackageNames": ["@lupinum/ginko-content"],
+      "allowedVersions": "!/^1\\.0\\.0-beta\\./"
+    }
+  ]
+}

@@ -377,6 +377,20 @@ test('each new remote auto check detects its failing or warning case', async () 
   }
 })
 
+test('Renovate waits a day through the shared preset or its own setting', () => {
+  const preset = JSON.parse(readFileSync(new URL('../renovate/library.json', import.meta.url), 'utf8'))
+  assert.equal(preset.minimumReleaseAge, '1 day')
+  const starter = readFileSync(new URL('../starters/_shared/common/.github/renovate.json', import.meta.url), 'utf8')
+  for (const [config, status] of [
+    [starter, 'pass'],
+    ['{ "minimumReleaseAge": "1 day" }', 'pass'],
+    ['{ "extends": ["config:recommended"] }', 'warn'],
+    ['{ "extends": ["config:recommended"], "description": "was github>lupinum-dev/lupinum-oss//renovate/library" }', 'warn'],
+  ]) {
+    assert.equal(audit({ '.github/renovate.json': config })['FILE-07'].status, status, config)
+  }
+})
+
 test('DECISIONS exceptions apply by item ID, but no-exception safety checks still fail', () => {
   const decisions = '- D2 (2026-10-01): Use another updater (FILE-07) — Renovate is unavailable\n- D3 (2026-10-01): Allow an unpinned action (FILE-03) — no\n'
   const result = audit({ 'internals/decisions.md': decisions, '.github/renovate.json': null, '.github/workflows/ci.yml': library['.github/workflows/ci.yml'].replace(sha, 'v4') })

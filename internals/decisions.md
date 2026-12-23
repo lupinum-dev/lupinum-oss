@@ -2,6 +2,14 @@
 
 Newest first. Format: `Dn (date): decision — why`.
 
+- **D17 (2026-12-23): One shared Renovate preset, with grouped tool updates and a weekly lockfile refresh (FILE-07).** —
+  On 2026-12-23, ten repositories had 60 open Renovate pull requests, and 22 of them were green. Copied
+  settings had drifted, one pull request per package meant one CI run and one docs build each, and fixes in
+  indirect packages never arrived because the lockfile was not refreshed. `renovate/library.json` now holds the
+  settings, groups what users do not install, and refreshes the lockfile every Monday. The tradeoff: a mistake in
+  the preset reaches every repository, and one bad update holds back its group until it is excluded. Merging stays
+  a weekly job, not auto-merge: an automatic merge would let a compromised tool reach `main` unread.
+
 - **D16 (2026-11-24): The docs ignore step is a script that fetches the commit it compares with, and `ci/**`
   branches build no preview (DOC-01).** — In the billing cycle to 2026-11-24, about 30% of the feature-branch docs
   previews in two libraries were built although the docs had not changed since the branch's last build. The
