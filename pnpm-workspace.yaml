@@ -33,10 +33,10 @@ overrides:
   tar: 8.1.12
   "vite@>=8.3.0 <8.3.7": 8.3.8 # GHSA-p4f5-76q4-ffq7
   ws: 8.23.4 # GHSA-37g9-w4hg-h9qr
-  "@intlify/core": 11.4.19 # GHSA-7356-3q55-jvxm
-  "@intlify/core-base": 11.4.19
-  "@intlify/shared": 11.4.19
-  vue-i18n: 11.4.19
+  "@intlify/core": 11.4.22 # GHSA-7356-3q55-jvxm
+  "@intlify/core-base": 11.4.22
+  "@intlify/shared": 11.4.22
+  vue-i18n: 11.4.22
 
 auditConfig:
   ignoreGhsas:
