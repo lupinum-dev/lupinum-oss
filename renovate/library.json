@@ -4,7 +4,7 @@
   "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "minimumReleaseAge": "1 day",
   "internalChecksFilter": "strict",
-  "rangeStrategy": "update-lockfile",
+  "rangeStrategy": "replace",
   "schedule": ["before 6am on Monday"],
   "lockFileMaintenance": { "enabled": true, "schedule": ["before 6am on Monday"] },
   "packageRules": [
