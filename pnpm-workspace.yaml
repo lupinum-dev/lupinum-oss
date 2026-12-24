@@ -26,6 +26,17 @@ overrides:
   source-map-js: 1.2.2
   # Remove when @lupinum/ginko-content requires zod 4.6.6 or newer (GHSA-mrhx-c7xc-m3w5); it pins 4.4.3.
   "zod@<4.6.6": 4.6.6
+  # Security floors for the docs site's build and dev tools. Remove each one when a lockfile without it
+  # resolves the fixed version.
+  cross-spawn: 7.1.2 # GHSA-ghv9-86vm-4v8m
+  "domutils@>=4.0.0 <4.1.0": 4.1.2 # GHSA-42h4-gpjh-8xhf
+  tar: 8.1.12
+  "vite@>=8.3.0 <8.3.7": 8.3.8 # GHSA-p4f5-76q4-ffq7
+  ws: 8.23.4 # GHSA-37g9-w4hg-h9qr
+  "@intlify/core": 11.4.22 # GHSA-7356-3q55-jvxm
+  "@intlify/core-base": 11.4.22
+  "@intlify/shared": 11.4.22
+  vue-i18n: 11.4.22
 
 auditConfig:
   ignoreGhsas:
@@ -39,3 +50,7 @@ auditConfig:
     - GHSA-vfj7-8cjw-p6xm
     # No published fix; node-forge is used only for listhen dev-server self-signed certificates. Recheck 2026-11-01.
     - GHSA-86w9-cpqp-85rv
+    # No fixed domutils 3.x, which svgo's css-select 6 needs. It runs only at build time on the docs
+    # site's own SVG files. Recheck 2027-01-31.
+    - GHSA-42h4-gpjh-8xhf
+    - GHSA-67qx-9g9r-35qr

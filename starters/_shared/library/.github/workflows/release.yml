@@ -27,12 +27,13 @@ jobs:
       pending: ${{ steps.version.outputs.pending }}
       publish: ${{ steps.check.outputs.publish }}
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
+          check-latest: true
           package-manager-cache: false
       - run: corepack enable pnpm
       - run: pnpm install --frozen-lockfile --ignore-scripts
@@ -98,7 +99,7 @@ jobs:
       pushed: ${{ steps.push.outputs.pushed }}
     steps:
       # Keeps the checkout credentials to push; nothing from the repository runs in this job.
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.sha }}
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
@@ -184,13 +185,14 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
           fetch-depth: 0 # the release summary compares with the last release tag
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
+          check-latest: true
           package-manager-cache: false
       - run: corepack enable pnpm
       # Shown on the run page where the maintainer approves the publish: what changed in the release
@@ -274,6 +276,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
+          check-latest: true
           package-manager-cache: false
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:

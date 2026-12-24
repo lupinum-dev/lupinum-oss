@@ -62,6 +62,19 @@ test('real attack paths fail', () => {
   }
 })
 
+test('setup-node on the runner cache warns; an exact minimum-version lane does not', () => {
+  const ci = setup => library['.github/workflows/ci.yml'].replace('      - run: pnpm verify', `      - uses: actions/setup-node@${sha}\n        with: ${setup}\n      - run: pnpm verify`)
+  for (const [setup, status] of [
+    ['{ node-version: 24 }', 'warn'],
+    ['{ node-version-file: .nvmrc }', 'warn'],
+    ['{ check-latest: true }', 'warn'],
+    ['{ node-version: 24, check-latest: true }', 'pass'],
+    ['{ node-version: 22.18.0 }', 'pass'],
+  ]) {
+    assert.equal(audit({ '.github/workflows/ci.yml': ci(setup) })['FILE-03'].status, status, setup)
+  }
+})
+
 test('agents in consuming projects can find the docs of the installed version', () => {
   const pkg = JSON.parse(library['package.json'])
   const without = (key) => JSON.stringify({ ...pkg, [key]: undefined })
@@ -374,6 +387,22 @@ test('each new remote auto check detects its failing or warning case', async () 
     const result = (await auditRemote(options))[id]
     assert.equal(result.status, expected, id)
     if (id === 'OPS-03' && expected === 'fail') assert.equal(result.detail, '2 open high or critical Dependabot alerts')
+  }
+})
+
+test('Renovate waits a day through the shared preset or its own setting', () => {
+  const preset = JSON.parse(readFileSync(new URL('../renovate/library.json', import.meta.url), 'utf8'))
+  assert.equal(preset.minimumReleaseAge, '1 day')
+  // A lockfile refresh has no release date; with a waiting time Renovate never opens it.
+  assert.equal(preset.lockFileMaintenance.minimumReleaseAge, null)
+  const starter = readFileSync(new URL('../starters/_shared/common/.github/renovate.json', import.meta.url), 'utf8')
+  for (const [config, status] of [
+    [starter, 'pass'],
+    ['{ "minimumReleaseAge": "1 day" }', 'pass'],
+    ['{ "extends": ["config:recommended"] }', 'warn'],
+    ['{ "extends": ["config:recommended"], "description": "was github>lupinum-dev/lupinum-oss//renovate/library" }', 'warn'],
+  ]) {
+    assert.equal(audit({ '.github/renovate.json': config })['FILE-07'].status, status, config)
   }
 })
 
