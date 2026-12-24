@@ -37,8 +37,8 @@
       "minimumReleaseAge": null
     },
     {
-      "description": "TEMPORARY: Ginko stays below 0.19. The client platform still runs 0.18 and refuses the content format of 0.19, so a site on 0.19 would break. Remove this rule once the client platform runs 0.19",
-      "matchPackageNames": ["@lupinum/ginko*"],
+      "description": "TEMPORARY: Ginko stays below 0.19. The client platform still runs 0.18 and refuses the content format of 0.19, so a site on 0.19 would break. It cannot hold an open range such as >=0.18, so a site names exact Ginko versions. Remove this rule once the client platform runs 0.19",
+      "matchPackageNames": ["@lupinum/ginko*", "create-ginko"],
       "allowedVersions": "<0.19.0"
     }
   ]
