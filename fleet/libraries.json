@@ -45,16 +45,6 @@
       "evidence": {
         "NPM-01": "2026-10-06 — trusted publisher release.yml (environment npm, publish); 2FA required, tokens disallowed"
       }
-    },
-    {
-      "repository": "lupinum-dev/ginko-editor",
-      "evidence": {
-        "NPM-01": "2026-10-07 — trusted publisher release.yml (environment npm, publish); 2FA required, tokens disallowed"
-      }
-    },
-    {
-      "repository": "lupinum-dev/ginko-cms",
-      "evidence": {}
     }
   ]
 }
