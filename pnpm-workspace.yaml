@@ -5,6 +5,8 @@ autoInstallPeers: false
 
 minimumReleaseAge: 1440
 minimumReleaseAgeStrict: true
+minimumReleaseAgeExclude:
+  - '@lupinum/*' # our own scope; published only by our protected workflows (D14)
 minimumReleaseAgeIgnoreMissingTime: false
 
 allowBuilds:

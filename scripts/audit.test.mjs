@@ -406,6 +406,17 @@ test('Renovate waits a day through the shared preset or its own setting', () => 
   }
 })
 
+// A window of a few hours can miss Renovate's one daily visit, and then no update ever arrives.
+test('the shared Renovate presets run all Monday, let our own packages skip the wait, and hold Ginko in sites', () => {
+  for (const name of ['library', 'site']) {
+    const preset = JSON.parse(readFileSync(new URL(`../renovate/${name}.json`, import.meta.url), 'utf8'))
+    assert.deepEqual([preset.timezone, preset.schedule, preset.lockFileMaintenance.schedule], ['Europe/Vienna', ['* * * * 1'], ['* * * * 1']], name)
+    assert.equal(preset.packageRules.find(rule => rule.matchPackageNames?.includes('@lupinum/**'))?.minimumReleaseAge, null, name)
+    // Remove this line together with the rule, once the client platform runs Ginko 0.19.
+    if (name === 'site') assert.equal(preset.packageRules.find(rule => rule.matchPackageNames?.includes('@lupinum/ginko*'))?.allowedVersions, '<0.19.0')
+  }
+})
+
 test('DECISIONS exceptions apply by item ID, but no-exception safety checks still fail', () => {
   const decisions = '- D2 (2026-10-01): Use another updater (FILE-07) — Renovate is unavailable\n- D3 (2026-10-01): Allow an unpinned action (FILE-03) — no\n'
   const result = audit({ 'internals/decisions.md': decisions, '.github/renovate.json': null, '.github/workflows/ci.yml': library['.github/workflows/ci.yml'].replace(sha, 'v4') })
