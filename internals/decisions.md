@@ -11,6 +11,10 @@ Newest first. Format: `Dn (date): decision — why`.
   follow D14: our own packages do not wait. The site preset holds Ginko below 0.19 until the client platform runs
   0.19. The tradeoff is the one of D17: a mistake in a preset reaches every repository that extends it.
 
+- **D-NEXT (2026-12-24): The migration page of D9 is gone.** — All eight active libraries release through
+  `release.yml`, so nobody follows its steps any more. The order that matters is a short list in "Set up a
+  repository", and the problems a current library can still hit moved to Troubleshooting. The old address redirects.
+
 - **D18 (2026-12-24): `actions/setup-node` always sets `check-latest: true` (FILE-03).** — Without it,
   `node-version: 24` takes the runner's cached Node. After the 2026-10-21 Node security release
   (CVE-2026-111497), CI and release jobs still ran the unpatched 24.21.0 a day later. An exact version
