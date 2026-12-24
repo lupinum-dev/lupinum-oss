@@ -11,14 +11,6 @@
       }
     },
     {
-      "repository": "lupinum-dev/ginko-content",
-      "evidence": {}
-    },
-    {
-      "repository": "lupinum-dev/ginko-docs",
-      "evidence": {}
-    },
-    {
       "repository": "lupinum-dev/nuxt-board",
       "evidence": {
         "NPM-01": "2026-10-06 — trusted publisher release.yml (environment npm, publish); 2FA required, tokens disallowed"
@@ -62,10 +54,6 @@
     },
     {
       "repository": "lupinum-dev/ginko-cms",
-      "evidence": {}
-    },
-    {
-      "repository": "lupinum-dev/ginko-i18n",
       "evidence": {}
     }
   ]
