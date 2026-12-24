@@ -40,6 +40,7 @@ export function validatePackageName(name) {
 export function baseReplacements(values, starter) {
   return [
     ['SLUG', values.get('name')], ['TITLE', values.get('title')], ['DESCRIPTION', values.get('description')],
+    ['TITLE_YAML', values.get('title')], ['DESCRIPTION_YAML', values.get('description')],
     ['REPOSITORY', values.get('repository')], ['DOMAIN', values.get('domain')],
     ['PLAUSIBLE_ID', values.get('plausible')?.trim() ?? ''],
     ['STARTER', starter], ['DATE', new Date().toISOString().slice(0, 10)],
