@@ -67,6 +67,7 @@ test('setup-node on the runner cache warns; an exact minimum-version lane does n
   for (const [setup, status] of [
     ['{ node-version: 24 }', 'warn'],
     ['{ node-version-file: .nvmrc }', 'warn'],
+    ['{ check-latest: true }', 'warn'],
     ['{ node-version: 24, check-latest: true }', 'pass'],
     ['{ node-version: 22.18.0 }', 'pass'],
   ]) {

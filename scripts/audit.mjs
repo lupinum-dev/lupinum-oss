@@ -283,8 +283,10 @@ export function auditFiles(src, { publishes = publicPackages(src).length > 0 } =
     for (const [id, job] of Object.entries(data?.jobs ?? {})) {
       for (const step of steps(job)) {
         if (typeof step?.uses !== 'string' || !step.uses.startsWith('actions/setup-node@')) continue
+        const version = step.with?.['node-version'] ?? step.with?.['node-version-file']
         const exact = /^\d+\.\d+\.\d+$/.test(String(step.with?.['node-version'] ?? ''))
-        if (!exact && ![true, 'true'].includes(step.with?.['check-latest'])) cachedNode.push(`${name}: ${id}`)
+        // Without a version, setup-node installs nothing, and check-latest has no effect.
+        if (!exact && !(version && [true, 'true'].includes(step.with?.['check-latest']))) cachedNode.push(`${name}: ${id}`)
       }
     }
   }
