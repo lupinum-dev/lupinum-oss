@@ -8,7 +8,7 @@ import { auditFiles, auditSettings, compareVersions, localSource, checklistItems
 const sha = 'a'.repeat(40)
 const library = {
   'scripts/audit-deps.mjs': readFileSync(new URL('../starters/_shared/library/scripts/audit-deps.mjs', import.meta.url), 'utf8'),
-  'docs/vercel.json': '{"ignoreCommand":"true"}',
+  'docs/vercel.json': '{"ignoreCommand":"true","git":{"deploymentEnabled":{"renovate/**":false,"changeset-release/**":false,"ci/**":false}}}',
   'docs/package.json': JSON.stringify({ dependencies: { '@lupinum/ginko-docs': '1.0.0' } }),
   'docs/content/docs/1.start/index.md': '# Start',
   'docs/content/docs/2.reference/index.md': '# Reference',
@@ -389,6 +389,22 @@ test('each new remote auto check detects its failing or warning case', async () 
   }
 })
 
+test('Renovate waits a day through the shared preset or its own setting', () => {
+  const preset = JSON.parse(readFileSync(new URL('../renovate/library.json', import.meta.url), 'utf8'))
+  assert.equal(preset.minimumReleaseAge, '1 day')
+  // A lockfile refresh has no release date; with a waiting time Renovate never opens it.
+  assert.equal(preset.lockFileMaintenance.minimumReleaseAge, null)
+  const starter = readFileSync(new URL('../starters/_shared/common/.github/renovate.json', import.meta.url), 'utf8')
+  for (const [config, status] of [
+    [starter, 'pass'],
+    ['{ "minimumReleaseAge": "1 day" }', 'pass'],
+    ['{ "extends": ["config:recommended"] }', 'warn'],
+    ['{ "extends": ["config:recommended"], "description": "was github>lupinum-dev/lupinum-oss//renovate/library" }', 'warn'],
+  ]) {
+    assert.equal(audit({ '.github/renovate.json': config })['FILE-07'].status, status, config)
+  }
+})
+
 test('DECISIONS exceptions apply by item ID, but no-exception safety checks still fail', () => {
   const decisions = '- D2 (2026-10-01): Use another updater (FILE-07) — Renovate is unavailable\n- D3 (2026-10-01): Allow an unpinned action (FILE-03) — no\n'
   const result = audit({ 'internals/decisions.md': decisions, '.github/renovate.json': null, '.github/workflows/ci.yml': library['.github/workflows/ci.yml'].replace(sha, 'v4') })
@@ -434,6 +450,25 @@ test('docs checks apply only when docs files exist', () => {
   const result = audit({ 'docs/vercel.json': null, 'docs/package.json': null, 'docs/content/docs/1.start/index.md': null, 'docs/content/docs/2.reference/index.md': null, 'scripts/agent-docs.mjs': null })
   for (const id of ['DOC-01', 'DOC-02', 'DOC-03', 'DOC-04']) assert.equal(result[id], undefined)
   assert.equal(audit({ 'docs/package.json': '{}' })['DOC-01'].status, 'fail')
+})
+
+test('docs on Vercel warn when Renovate or release branches still deploy previews', () => {
+  const status = deploymentEnabled => audit({ 'docs/vercel.json': JSON.stringify({ ignoreCommand: 'true', git: { deploymentEnabled } }) })['DOC-01'].status
+  assert.equal(audit()['DOC-01'].status, 'pass')
+  assert.equal(status(false), 'pass')
+  assert.equal(status({ '**': false, main: true }), 'pass')
+  // Vercel deploys a branch when any rule that matches it is true.
+  assert.equal(status({ '**': false, main: true, 'renovate/**': true }), 'warn')
+  assert.equal(status({ '**': true, 'renovate/**': false, 'changeset-release/**': false }), 'warn')
+  assert.equal(status({ 'renovate/**': false }), 'warn')
+  // Rules for single branches leave every other Renovate and release branch deploying.
+  assert.equal(status({ 'renovate/any-update': false, 'changeset-release/main': false }), 'warn')
+  assert.equal(status({ 'renovate/*': false, 'changeset-release/*': false, 'ci/*': false }), 'pass')
+  // Branches that only run CI on a snapshot must not deploy either.
+  assert.equal(status({ 'renovate/**': false, 'changeset-release/**': false }), 'warn')
+  const result = audit({ 'docs/vercel.json': '{"ignoreCommand":"true"}' })['DOC-01']
+  assert.equal(result.status, 'warn')
+  assert.match(result.detail, /renovate\/\*\*/)
 })
 
 test('docs sections include start and reference in the standard order', () => {
