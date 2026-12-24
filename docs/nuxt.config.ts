@@ -1,25 +1,14 @@
-import site from "./site.json" with { type: "json" };
+import ginko from "./ginko.config.ts";
 
 export default defineNuxtConfig({
+  compatibilityDate: "2026-12-01",
   extends: ["@lupinum/ginko-docs"],
-  site: { defaultLocale: "en-US", url: site.url },
-  i18n: {
-    baseUrl: site.url,
-    locales: [{ code: "en", language: "en-US", name: "English" }],
-  },
-  fonts: {
-    families: [
-      { name: "Public Sans", provider: "local" },
-      { name: "JetBrains Mono", provider: "none" },
-    ],
-    providers: {
-      adobe: false,
-      bunny: false,
-      fontshare: false,
-      fontsource: false,
-      google: false,
-      googleicons: false,
-      npm: false,
-    },
-  },
+  modules: ["@lupinum/ginko/nuxt"],
+  ginko,
+  css: ["~/assets/css/main.css"],
+  app: { head: { link: [{ rel: "icon", type: "image/svg+xml", href: "/logo.svg" }] } },
+  // The addresses of the pages' Markdown before Ginko 0.19. Agents and old links still use them.
+  routeRules: { "/raw/**": { redirect: { to: "/**", statusCode: 301 } } },
+  // Previews and local builds are not counted.
+  runtimeConfig: { public: { plausibleScriptId: process.env.VERCEL_ENV === "production" ? "5fyE8fD6AUwglXv86unjX" : "" } },
 });

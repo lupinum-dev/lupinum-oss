@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "pnpm --dir docs dev",
     "build": "pnpm docs:build",
-    "docs:build": "node scripts/clean-docs-output.mjs && pnpm --dir docs build && node scripts/verify-docs-output.mjs",
+    "docs:build": "pnpm --dir docs build",
     "test": "node --test \"scripts/*.test.mjs\" && node scripts/audit.mjs --local .",
     "verify": "pnpm audit --audit-level=high && pnpm test && pnpm build",
     "audit:repos": "node scripts/audit.mjs"

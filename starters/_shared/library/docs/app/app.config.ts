@@ -1,26 +1,17 @@
+// Options of the docs layer. Link texts live in i18n/en.json (`docs.footer.<id>`).
 export default defineAppConfig({
-  ginkoDocs: {
-    site: {
-      url: 'https://{{DOMAIN}}',
-      name: { en: '{{TITLE}}' },
-      description: { en: '{{DESCRIPTION}}' },
-      logo: { light: '/icon.svg', dark: '/icon.svg' },
-      legalLinks: [
-        { label: { en: 'Legal notice' }, to: 'https://lupinum.com/impressum' },
-        { label: { en: 'Privacy' }, to: 'https://lupinum.com/datenschutz' },
+  docs: {
+    logo: { light: '/icon.svg' },
+    social: [
+      { icon: 'docs:github', href: 'https://github.com/{{REPOSITORY}}', label: 'GitHub' },
+      { icon: 'docs:discord', href: 'https://discord.lupinum.com', label: 'Discord' },
+    ],
+    repository: { url: 'https://github.com/{{REPOSITORY}}', branch: 'main' },
+    footer: {
+      links: [
+        { id: 'imprint', href: 'https://lupinum.com/impressum' },
+        { id: 'privacy', href: 'https://lupinum.com/datenschutz' },
       ],
-    },
-    nav: { links: 'auto', socialIcons: true },
-    social: { github: 'https://github.com/{{REPOSITORY}}', discord: 'https://discord.lupinum.com' },
-    repository: { url: 'https://github.com/{{REPOSITORY}}', branch: 'main', contentDirectory: 'docs/content' },
-    analytics: { plausible: { scriptId: '{{PLAUSIBLE_ID}}' } },
-    feedback: { enabled: true },
-    landing: {
-      title: { en: '{{TITLE}}' },
-      description: { en: '{{DESCRIPTION}}' },
-      primary: { label: { en: 'Get started' }, to: { en: '/docs' } },
-      secondary: { label: { en: 'View on GitHub' }, to: { en: 'https://github.com/{{REPOSITORY}}' } },
-      install: { command: 'pnpm add {{PRIMARY_PACKAGE}}' },
     },
   },
 })

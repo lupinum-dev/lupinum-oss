@@ -479,6 +479,11 @@ test('docs sections include start and reference in the standard order', () => {
     { 'docs/content/docs/1.start/index.md': null, 'docs/content/docs/3.start/index.md': '# Start' },
   ]) assert.equal(audit(overrides)['DOC-04'].status, 'warn')
   assert.equal(audit()['DOC-04'].status, 'pass')
+  // The current Ginko Docs: one flat folder, sections in the front matter, page 10 after page 2.
+  const flat = { 'docs/content/docs/1.start/index.md': null, 'docs/content/docs/2.reference/index.md': null }
+  const page = section => `---\ntitle: Page\nsection: ${section}\n---\n`
+  assert.equal(audit({ ...flat, 'docs/content/docs/1.a.md': page('Start'), 'docs/content/docs/2.b.md': page('Guides'), 'docs/content/docs/10.c.md': page('Reference') })['DOC-04'].status, 'pass')
+  assert.equal(audit({ ...flat, 'docs/content/docs/1.a.md': page('Reference'), 'docs/content/docs/2.b.md': page('Start') })['DOC-04'].status, 'warn')
 })
 
 test('pnpm quarantine requires version 11 and strict age enforcement', () => {

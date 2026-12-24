@@ -395,7 +395,14 @@ export function auditFiles(src, { publishes = publicPackages(src).length > 0 } =
     const docs = json(src.read('docs/package.json'))
     const ginko = { ...docs?.dependencies, ...docs?.devDependencies }['@lupinum/ginko-docs']
     add('DOC-01', ginko ? 'pass' : 'fail', ginko ? 'built with Ginko Docs' : 'docs/package.json does not depend on @lupinum/ginko-docs')
+    // A section starts at the page with `section: <name>`, in the order of the file numbers. Sites on the
+    // retired Ginko Docs 0.4 line have one folder per section instead.
+    const number = file => Number(/(\d+)\.[^/]*$/.exec(file)?.[1] ?? 0)
     const folders = [...new Set(src.files.filter(file => /^docs\/content\/docs\/[^/]+\//.test(file)).map(file => file.split('/')[3]))].sort().map(name => name.replace(/^\d+\./, ''))
+    if (!folders.length) {
+      const pages = src.files.filter(file => /^docs\/content\/docs\/[^/]+\.md$/.test(file)).sort((a, b) => number(a) - number(b))
+      folders.push(...pages.flatMap(file => /^---\n[\s\S]*?^section: *["']?([^"'\n]+)/m.exec(src.read(file) ?? '')?.[1].trim().toLowerCase() ?? []))
+    }
     const order = ['start', 'guides', 'reference', 'help']
     const valid = folders.includes('start') && folders.includes('reference') && folders.every((name, i) => order.includes(name) && (i === 0 || order.indexOf(name) > order.indexOf(folders[i - 1])))
     add('DOC-04', valid ? 'pass' : 'fail', valid ? list(folders) : `sections are ${list(folders) || 'missing'}; use start and reference, plus guides and help if needed, in that order`)

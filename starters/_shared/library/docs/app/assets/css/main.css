@@ -1,0 +1,8 @@
+/* The brand colour of the docs layer (the starter icon is black). Every token: https://ginko.lupinum.com/docs/docs-theming */
+:root {
+  --primary: light-dark(#18181b, #fafafa);
+  --primary-foreground: light-dark(#fafafa, #18181b);
+  --ring: light-dark(#18181b, #fafafa);
+  --accent: light-dark(#f4f4f5, #27272a);
+  --accent-foreground: light-dark(#18181b, #fafafa);
+}
