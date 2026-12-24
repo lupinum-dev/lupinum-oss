@@ -2,7 +2,7 @@
 
 Newest first. Format: `Dn (date): decision — why`.
 
-- **D-NEXT (2026-12-24): Renovate may run all of Monday, and sites get their own shared preset.** — Six of eight
+- **D20 (2026-12-24): Renovate may run all of Monday, and sites get their own shared preset.** — Six of eight
   sites never got an update pull request. The hosted app visits a repository without a merged Renovate pull request
   only once a day (documented), and that visit most likely missed the window that ended at 06:00 UTC. So both presets now allow the whole
   Monday, Vienna time. `renovate/site.json` replaces the copied file in every site: one pull request for our
@@ -11,7 +11,7 @@ Newest first. Format: `Dn (date): decision — why`.
   follow D14: our own packages do not wait. The site preset holds Ginko below 0.19 until the client platform runs
   0.19. The tradeoff is the one of D17: a mistake in a preset reaches every repository that extends it.
 
-- **D-NEXT (2026-12-24): The migration page of D9 is gone.** — All eight active libraries release through
+- **D19 (2026-12-24): The migration page of D9 is gone.** — All eight active libraries release through
   `release.yml`, so nobody follows its steps any more. The order that matters is a short list in "Set up a
   repository", and the problems a current library can still hit moved to Troubleshooting. The old address redirects.
 
