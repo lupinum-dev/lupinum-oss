@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Shared Renovate settings of the Lupinum client and agency sites (docs: https://oss.lupinum.com/docs/dependencies#updates). Three kinds of pull requests: our packages, all other small updates, and each major alone. No auto-merge: merging a site deploys it",
+  "description": "Shared Renovate settings of the Lupinum client and agency sites (docs: https://oss.lupinum.com/docs/dependencies#updates). Three kinds of pull requests: our packages with their majors, all other small updates, and each other major alone. No auto-merge: merging a site deploys it",
   "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "minimumReleaseAge": "1 day",
   "internalChecksFilter": "strict",

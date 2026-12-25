@@ -6,7 +6,7 @@ Newest first. Format: `Dn (date): decision — why`.
   sites never got an update pull request. The hosted app visits a repository without a merged Renovate pull request
   only once a day (documented), and that visit most likely missed the window that ended at 06:00 UTC. So both presets now allow the whole
   Monday, Vienna time. `renovate/site.json` replaces the copied file in every site: one pull request for our
-  packages, one for all other small updates, one for each major, and a weekly lockfile refresh. It has no hourly
+  packages, one for all other small updates, one for each major of another package, and a weekly lockfile refresh. It has no hourly
   limit, because a site that is visited once on Monday would otherwise get only the first two. Both presets now
   follow D14: our own packages do not wait. The site preset holds Ginko below 0.19 until the client platform runs
   0.19. The tradeoff is the one of D17: a mistake in a preset reaches every repository that extends it.
