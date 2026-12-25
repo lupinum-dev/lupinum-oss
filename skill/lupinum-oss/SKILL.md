@@ -26,7 +26,7 @@ Read the page that owns the task, in `docs/content/docs/`:
 | --- | --- |
 | "Does this library follow the standard?", what is still open | `2.checklist.md`, then run the audit |
 | Start a new library | `3.set-up-a-repository.md` → "Generate the repository", and `starters/` |
-| Bring an existing repository onto the standard | `4.migrate-a-repository.md` |
+| Bring an existing repository onto the standard | `3.set-up-a-repository.md` → "Adopt the standard in an existing repository" |
 | Changesets, the Version packages PR, a failed publish | `5.releasing.md` |
 | Library docs, docs for coding agents | `6.writing-docs.md` |
 | Dependency updates, the quarantine, `pnpm audit` | `7.dependencies.md` |
@@ -46,9 +46,8 @@ instead of inventing a third rule.
   `library` for a framework-free package), generate it, fill in `AGENTS.md`,
   `internals/decisions.md` and the docs pages, and run `pnpm verify`. Finish with the
   checklist report below.
-- **Migrate.** Follow `4.migrate-a-repository.md` in its order, including its
-  edge cases, the ruleset change right before the merge, and the maintainer's
-  npm step.
+- **Adopt.** Follow "Adopt the standard in an existing repository" in
+  `3.set-up-a-repository.md` in its order.
 - **Maintain.** Follow `10.maintain-the-fleet.md` for the weekly routine and
   issue triage.
 - **Change a library.** Follow its `AGENTS.md`. Add a changeset for every

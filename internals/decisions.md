@@ -2,6 +2,19 @@
 
 Newest first. Format: `Dn (date): decision — why`.
 
+- **D20 (2026-12-24): Renovate may run all of Monday, and sites get their own shared preset.** — Six of eight
+  sites never got an update pull request. The hosted app visits a repository without a merged Renovate pull request
+  only once a day (documented), and that visit most likely missed the window that ended at 06:00 UTC. So both presets now allow the whole
+  Monday, Vienna time. `renovate/site.json` replaces the copied file in every site: one pull request for our
+  packages, one for all other small updates, one for each major of another package, and a weekly lockfile refresh. It has no hourly
+  limit, because a site that is visited once on Monday would otherwise get only the first two. Both presets now
+  follow D14: our own packages do not wait. The site preset holds Ginko below 0.19 until the client platform runs
+  0.19. The tradeoff is the one of D17: a mistake in a preset reaches every repository that extends it.
+
+- **D19 (2026-12-24): The migration page of D9 is gone.** — All eight active libraries release through
+  `release.yml`, so nobody follows its steps any more. The order that matters is a short list in "Set up a
+  repository", and the problems a current library can still hit moved to Troubleshooting. The old address redirects.
+
 - **D18 (2026-12-24): `actions/setup-node` always sets `check-latest: true` (FILE-03).** — Without it,
   `node-version: 24` takes the runner's cached Node. After the 2026-10-21 Node security release
   (CVE-2026-111497), CI and release jobs still ran the unpatched 24.21.0 a day later. An exact version

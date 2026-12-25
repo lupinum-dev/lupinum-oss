@@ -1,0 +1,45 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate settings of the Lupinum client and agency sites (docs: https://oss.lupinum.com/docs/dependencies#updates). Three kinds of pull requests: our packages with their majors, all other small updates, and each other major alone. No auto-merge: merging a site deploys it",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "minimumReleaseAge": "1 day",
+  "internalChecksFilter": "strict",
+  "rangeStrategy": "pin",
+  "timezone": "Europe/Vienna",
+  "schedule": ["* * * * 1"],
+  "prHourlyLimit": 0,
+  "lockFileMaintenance": {
+    "description": "No waiting time here: a refresh has no release date, so Renovate would hold it forever. pnpm still refuses versions younger than one day",
+    "enabled": true,
+    "minimumReleaseAge": null,
+    "schedule": ["* * * * 1"]
+  },
+  "packageRules": [
+    {
+      "description": "Everything small in one weekly pull request, also new pins. A major is not in this list, so it gets its own",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest"],
+      "groupName": "dependencies (non-major)"
+    },
+    {
+      "description": "Majors come last, so many open majors cannot use up the limit of ten open pull requests before the lockfile refresh",
+      "matchUpdateTypes": ["major"],
+      "prPriority": -1
+    },
+    {
+      "description": "engines.node stays a range such as ^24; the site standard compares it with the starter",
+      "matchDepTypes": ["engines"],
+      "rangeStrategy": "replace"
+    },
+    {
+      "description": "Our own packages come together and skip the wait (D14)",
+      "matchPackageNames": ["@lupinum/**"],
+      "groupName": "Lupinum packages",
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "TEMPORARY: Ginko stays below 0.19. The client platform still runs 0.18 and refuses the content format of 0.19, so a site on 0.19 would break. It cannot hold an open range such as >=0.18, so a site names exact Ginko versions. Remove this rule once the client platform runs 0.19",
+      "matchPackageNames": ["@lupinum/ginko*", "create-ginko"],
+      "allowedVersions": "<0.19.0"
+    }
+  ]
+}
