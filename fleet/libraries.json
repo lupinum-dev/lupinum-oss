@@ -11,6 +11,10 @@
       }
     },
     {
+      "repository": "lupinum-dev/lupinum-shape",
+      "evidence": {}
+    },
+    {
       "repository": "lupinum-dev/nuxt-board",
       "evidence": {
         "NPM-01": "2026-10-06 — trusted publisher release.yml (environment npm, publish); 2FA required, tokens disallowed"
