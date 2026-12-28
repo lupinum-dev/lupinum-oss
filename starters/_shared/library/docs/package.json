@@ -13,8 +13,8 @@
     "@lupinum/ginko-content": "^0.19.1",
     "@lupinum/ginko-docs": "^0.19.1",
     "@lupinum/ginko-i18n": "^0.19.1",
-    "nuxt": "^4.7.1",
-    "vue": "^3.5.46"
+    "nuxt": "4.7.1",
+    "vue": "3.5.48"
   },
   "devDependencies": { "@types/node": "^24.0.0", "typescript": "~5.9.3" }
 }
