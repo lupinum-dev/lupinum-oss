@@ -32,7 +32,7 @@ Read the page that owns the task, in `docs/content/docs/`:
 | Dependency updates, the quarantine, `pnpm audit` | `7.dependencies.md` |
 | Vulnerability reports, exposed credentials | `8.security.md` |
 | Adding or removing a script, check or workflow | `9.adding-tooling.md` |
-| Weekly maintenance, issue and pull request triage | `10.maintain-the-fleet.md` |
+| Monthly maintenance, issue and pull request triage | `10.maintain-the-fleet.md` |
 | Anything that fails | `11.troubleshooting.md` |
 
 In the target repository, read `AGENTS.md` and `internals/decisions.md`. A recorded
@@ -48,7 +48,7 @@ instead of inventing a third rule.
   checklist report below.
 - **Adopt.** Follow "Adopt the standard in an existing repository" in
   `3.set-up-a-repository.md` in its order.
-- **Maintain.** Follow `10.maintain-the-fleet.md` for the weekly routine and
+- **Maintain.** Follow `10.maintain-the-fleet.md` for the monthly routine and
   issue triage.
 - **Change a library.** Follow its `AGENTS.md`. Add a changeset for every
   user-facing change. Run `pnpm verify` before you hand off.

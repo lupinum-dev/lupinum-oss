@@ -6,16 +6,16 @@
   "internalChecksFilter": "strict",
   "rangeStrategy": "replace",
   "timezone": "Europe/Vienna",
-  "schedule": ["* * * * 1"],
+  "schedule": ["* * 1-3 * *"],
   "lockFileMaintenance": {
     "description": "No waiting time here: a refresh has no release date, so Renovate would hold it forever. pnpm still refuses versions younger than one day",
     "enabled": true,
     "minimumReleaseAge": null,
-    "schedule": ["* * * * 1"]
+    "schedule": ["* * 1-3 * *"]
   },
   "packageRules": [
     {
-      "description": "One weekly pull request for tools, pnpm overrides and the docs site; users install none of them",
+      "description": "One monthly pull request for tools, pnpm overrides and the docs site; users install none of them",
       "matchDepTypes": ["devDependencies", "pnpm-workspace.overrides"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "development dependencies (non-major)"
