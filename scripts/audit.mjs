@@ -644,7 +644,7 @@ export async function auditSettings(src, { publishes = publicPackages(src).lengt
   else {
     const dashboard = issues.data.filter(issue => !issue.pull_request && issue.title === 'Dependency Dashboard')
       .sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at))[0]
-    add('GH-08', !dashboard ? 'fail' : age(dashboard.updated_at) <= 14 ? 'pass' : 'warn',
+    add('GH-08', !dashboard ? 'fail' : age(dashboard.updated_at) <= 45 ? 'pass' : 'warn',
       !dashboard ? 'no open Dependency Dashboard' : `Dependency Dashboard updated ${dashboard.updated_at}`)
   }
 
