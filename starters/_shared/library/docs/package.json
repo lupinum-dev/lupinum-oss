@@ -16,5 +16,5 @@
     "nuxt": "^4.7.1",
     "vue": "^3.5.46"
   },
-  "devDependencies": { "@types/node": "^24.0.0", "typescript": "~5.9.3" }
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "~7.1.0" }
 }
