@@ -26,6 +26,6 @@
     "pkg-pr-new": "0.0.90",
     "publint": "0.3.25",
     "typescript": "~5.9.3",
-    "vitest": "^4.1.8"
+    "vitest": "^5.0.0"
   }
 }
