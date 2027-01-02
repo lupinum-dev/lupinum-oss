@@ -23,4 +23,4 @@ overrides:
   'tsup>esbuild': 0.28.2
   'bundle-require>esbuild': 0.28.2
   # Security floor: @vercel/nft (through nitropack) still pins tar 7. Remove when it requires tar 8.0.2 or newer.
-  tar: 8.1.12
+  tar: 8.2.4
